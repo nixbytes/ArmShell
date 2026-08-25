@@ -9,7 +9,7 @@
 .global _start
 
 _start:
-
+    // Start the main shell loop
 main_loop:
     bl display_prompt
     bl read_input
@@ -21,6 +21,7 @@ main_loop:
     b main_loop
 
 display_prompt:
+    // Print the prompt to stdout
     mov r0, #1              // File descriptor 1 (stdout)
     ldr r1, =prompt        // Load address of prompt
     ldr r2, =prompt_len    // Load address of the length word
@@ -30,6 +31,7 @@ display_prompt:
     ret
 
 read_input:
+    // Read input from stdin into buffer
     mov r0, #0              // File descriptor 0 (stdin)
     ldr r1, =buffer         // Load address of our buffer
     mov r2, #100            // Max bytes to read
@@ -48,15 +50,13 @@ execute_command:
     b   parent_process
 
 child_process:
-    // Child process logic
-    // For now, just exit
+    // Child process logic: currently just exits
     mov r7, #1           // syscall number for sys_exit
     mov r0, #0           // exit status 0
     swi 0
 
 parent_process:
-    // Parent process logic
-    // Wait for child to finish
+    // Parent process logic: wait for child to finish
     mov r7, #129         // syscall number for sys_wait (ARM 32-bit is 129)
     swi 0
     b main_loop
