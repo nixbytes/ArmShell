@@ -1,6 +1,6 @@
 // ASM Shell
 
-.section .date 
+.section .data 
     prompt: .ascii "\n> "
     prompt_len: .word 3
     buffer: .fill 100, 1, 0 // reserve 100 bytes for prompt
