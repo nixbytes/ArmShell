@@ -42,24 +42,54 @@ ArmShell operates on the **ARM EABI (Embedded Application Binary Interface)**.
 
 ### Prerequisites
 To build and run this on an x86_64 machine (via emulation), you will need:
-* `arm-linux-gnueabi-as` (ARM 32-bit Assembler)
-* `arm-linux-gnueabi-ld` (ARM 32-bit Linker)
-* `qemu-arm` (QEMU ARM Emulator)
 
-### Building the Project
+**On macOS (via Homebrew):**
 ```bash
-# 1. Assemble the source code
+brew install qemu arm-none-eabi-gcc
+```
+
+**On Linux:**
+```bash
+sudo apt-get install qemu-user binutils-arm-linux-gnueabi
+```
+
+> [!IMPORTANT]
+> Ensure you are using **QEMU User-Mode** (`qemu-arm`). The **System Emulator** (`qemu-system-arm`) is for booting full operating systems and cannot run a single binary directly.
+
+
+### Quick Start (Recommended)
+Use the provided automation script to handle assembling, linking, and launching in QEMU:
+```bash
+chmod +x run_shell.sh
+./run_shell.sh
+```
+
+### Manual Build
+If you prefer to build manually:
+```bash
+# 1. Assemble
 arm-linux-gnueabi-as -o armshell.o asmsh.s
 
-# 2. Link the object file into an executable
+# 2. Link
 arm-linux-gnueabi-ld -o armshell armshell.o
-```
 
-### Running the Shell
-You can run the shell directly on an ARM device (like a Raspberry Pi) or via QEMU on a standard PC:
-```bash
+# 3. Run
 qemu-arm ./armshell
 ```
+
+## 🎨 Customization: Adding Colors
+You can change the color of the prompt by adding ANSI escape codes to the `.data` section of `asmsh.s`.
+
+**Example for a Green Prompt:**
+1. Change the prompt string:
+   `prompt: .ascii "\033[32m\n> \033[0m"`
+2. Update the length to match the new byte count:
+   `prompt_len: .word 12`
+
+*Common Codes:*
+- Green: `\033[32m`
+- Red: `\033[31m`
+- Reset: `\033[0m`
 
 ## 🗺 Roadmap
 - [ ] **Argument Parsing:** Implementing a parser to split input strings into an `argv` array.
