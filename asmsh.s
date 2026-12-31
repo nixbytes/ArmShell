@@ -43,7 +43,7 @@ display_prompt:
     mov r7, #4              // Syscall number: 4 is sys_write in ARM EABI.
                             // r7 is the standard register for syscall numbers on ARM 32-bit.
     swi 0                   // 'Software Interrupt' triggers the kernel to perform the syscall.
-    ret                     // Return to the caller.
+    bx lr                   // Return to the caller.
 
 read_input:
     // We use the 'read' system call to get input from the keyboard.
@@ -54,7 +54,7 @@ read_input:
     
     mov r7, #3              // Syscall number: 3 is sys_read in ARM EABI.
     swi 0                   // Trigger the kernel.
-    ret
+    bx lr                   // Return to the caller.
 
 execute_command:
     // This is where a real shell would parse the input and call execve().
